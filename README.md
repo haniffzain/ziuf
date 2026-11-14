@@ -1,3 +1,5 @@
+> **Branding notice — 14 November 2026:** **TRIBEZORX** (one word; proposed product name **TRIBEZORX OS**) is the project's preferred future brand candidate, **pending trademark clearance and intended registration**. This notice does **not** claim that an application has been filed, that a trademark is registered, or that the name is exclusively owned. Historical ZORX/ZIUF names, repository paths, ZPM, package/repository identifiers, signing keys, locked milestones and their evidence remain unchanged until a separately verified migration.
+
 <p align="center">
   <img src="assets/branding/Ziuf%20OS_%20Pulau%20Terapung%20Fantasi.png" alt="Ziuf OS — peaceful floating-island concept artwork" width="900" />
 </p>
