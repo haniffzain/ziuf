@@ -148,7 +148,7 @@ function draw(){
   if(state!=='playing'){
     ctx.fillStyle='#000c';ctx.fillRect(0,210,300,155);
     ctx.textAlign='center';ctx.fillStyle='#fff';
-    ctx.font='bold 21px monospace';ctx.fillText(state==='ready'?'ZORX BLOCKS':state==='over'?'GAME OVER':'PAUSED',150,258);
+    ctx.font='bold 21px monospace';ctx.fillText(state==='ready'?'TRIBEZORX BLOCKS':state==='over'?'GAME OVER':'PAUSED',150,258);
     ctx.font='13px monospace';ctx.fillText(state==='ready'?'PRESS START':state==='paused'?'PRESS RESUME':'TRY AGAIN',150,286);
     ctx.font='11px monospace';ctx.fillText('MINI BROWSER DEMO',150,314);ctx.textAlign='left';
   }

@@ -52,9 +52,11 @@
     document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
   }
 
-  document.querySelector('.launch-demo').addEventListener('click', () => {
+  const launchDemo = document.querySelector('.launch-demo');
+  if (launchDemo) launchDemo.addEventListener('click', () => {
     const screen = document.querySelector('.stage-screen');
-    const frame = screen.querySelector('iframe');
+    const frame = screen?.querySelector('iframe');
+    if (!screen || !frame) return;
     if (frame.dataset.src) { frame.src = frame.dataset.src; delete frame.dataset.src; }
     screen.classList.add('active');
     frame.focus();
