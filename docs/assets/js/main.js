@@ -1,12 +1,73 @@
 (() => {
- const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
- menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
- nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
- const content={zpm:{title:'One clear package path.',copy:"ZPM — Ziuf Package Manager — provides the project's package-management identity, built around a controlled package architecture.",command:'zpm install firefox',output:['Package management, on your terms.','install · update · upgrade · remove'],label:'package preview'},desktop:{title:'A desktop with room to evolve.',copy:'A Wayland-first environment made of independent, restartable components. Session, shell, ZBar and native tools develop behind clear interfaces.',command:'Ziuf Desktop / component map',output:['session → shell → ZBar','launcher · settings · notifications','Development direction · not a released desktop'],label:'desktop architecture'},sentinel:{title:'Understand before defending.',copy:'Sentinel is being developed around local network behaviour. Observation comes first; defensive responses must earn their place through verification.',command:'Sentinel / engineering direction',output:['observe → analyse → defend','Local-first network behaviour','Under development'],label:'security direction'},tor:{title:'Privacy routing. Your choice.',copy:'Tor Route is a planned, optional capability for selected applications or traffic. The user decides when and where it is enabled.',command:'Tor Route / planned capability',output:['Selected applications · explicit control','Optional routing, chosen by you','Planned · not a released feature'],label:'privacy direction'}};
- const tabs=[...document.querySelectorAll('[role=tab]')];let active='zpm';
- function select(tab){active=tab.dataset.tab;tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1;});const c=content[active];document.querySelector('#panel').setAttribute('aria-labelledby',tab.id);document.querySelector('#panel-title').textContent=c.title;document.querySelector('#panel-copy').textContent=c.copy;document.querySelector('#command').textContent=c.command;document.querySelector('#terminal-label').textContent='ziuf / '+c.label;document.querySelector('#terminal-output').replaceChildren(...c.output.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));document.querySelector('#copy').hidden=active!=='zpm';}
- tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();select(tabs[n]);tabs[n].focus();}});});
- let timer;document.querySelector('#copy').addEventListener('click',async()=>{const toast=document.querySelector('.toast');try{await navigator.clipboard.writeText(content[active].command);toast.textContent='Example command copied';}catch{toast.textContent='Copy command: '+content[active].command;}toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),3000);});
- const progress=document.querySelector('.progress');const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
- if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('.section-heading,.values article,.platform-grid,.timeline article').forEach(el=>{el.classList.add('reveal');observer.observe(el);});}
+  'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('#nav');
+  const progress = document.querySelector('.progress span');
+  const parallax = [...document.querySelectorAll('[data-depth]')];
+  const glow = document.querySelector('.cursor-glow');
+  let ticking = false;
+
+  function closeMenu() {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  }
+
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+
+  function renderScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    if (!reduced.matches) {
+      parallax.forEach(element => {
+        const rect = element.closest('.chapter').getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < innerHeight) {
+          const depth = Number(element.dataset.depth || 0);
+          element.style.transform = `translate3d(0, ${rect.top * depth}px, 0)`;
+        }
+      });
+    }
+    ticking = false;
+  }
+  function requestRender() {
+    if (!ticking) { requestAnimationFrame(renderScroll); ticking = true; }
+  }
+  addEventListener('scroll', requestRender, { passive: true });
+  addEventListener('resize', requestRender, { passive: true });
+  renderScroll();
+
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  } else {
+    document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+  }
+
+  document.querySelector('.launch-demo').addEventListener('click', () => {
+    const screen = document.querySelector('.stage-screen');
+    const frame = screen.querySelector('iframe');
+    if (frame.dataset.src) { frame.src = frame.dataset.src; delete frame.dataset.src; }
+    screen.classList.add('active');
+    frame.focus();
+  });
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced.matches) {
+    let mouseX = innerWidth / 2, mouseY = innerHeight / 2, glowX = mouseX, glowY = mouseY;
+    addEventListener('pointermove', event => { mouseX = event.clientX; mouseY = event.clientY; }, { passive: true });
+    const moveGlow = () => {
+      glowX += (mouseX - glowX) * 0.1; glowY += (mouseY - glowY) * 0.1;
+      glow.style.transform = `translate3d(${glowX - 120}px, ${glowY - 120}px, 0)`;
+      requestAnimationFrame(moveGlow);
+    };
+    requestAnimationFrame(moveGlow);
+  }
 })();
