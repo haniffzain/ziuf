@@ -1,0 +1,100 @@
+/* Readability and balance refinements for the orange Zorxfy story. */
+.hero h1,
+.chapter h2,
+.journey-step h3,
+.direction-grid h3,
+.principle-grid h3,
+.milestone h3,
+.freedom h2 {
+  font-family: Inter, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.04;
+}
+.journey .chapter-heading h2,
+.principles-chapter .chapter-heading h2,
+.desktop .chapter-heading h2,
+.tools .chapter-heading h2,
+.play .chapter-heading h2,
+.freedom h2 { line-height: 1; }
+
+.journey-carousel {
+  width: min(100%, 1500px);
+  margin: 64px auto 25px;
+}
+#journey-carousel { border-color: #000; box-shadow: 8px 8px 0 #000; }
+#journey-track .journey-step { background: #111; }
+#journey-track .journey-step h3,
+#journey-track .journey-step h4 { color: #fff; }
+#journey-track .journey-step p { color: #f1f1f1; }
+.journey-controls { grid-template-columns: minmax(88px,140px) auto minmax(88px,140px); justify-content: space-between; }
+.journey-controls>button { width: 100%; }
+
+.desktop-layout {
+  grid-template-columns: minmax(190px,.42fr) minmax(0,1.58fr);
+  gap: clamp(28px,4vw,64px);
+  width: min(100%,1500px);
+  max-width: 1500px;
+  margin: 64px auto 0;
+}
+.desktop .ziuf-desktop {
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  max-height: 760px;
+}
+.mascot-panel img { width: min(100%,310px); }
+.zd-note #zd-note-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+  background: #fff;
+  color: #111;
+  font: 12px/1.45 Inter, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.zd-note #zd-note-editor h3 { margin: 0 0 10px; font: 700 16px/1.2 Inter, Arial, sans-serif; }
+.zd-note #zd-note-editor p { margin: 0 0 9px; font: 12px/1.45 Inter, Arial, sans-serif; }
+.zd-statusbar { display:flex; align-items:center; gap:8px; flex:0 0 auto; min-height:42px; padding:6px 10px; border-top:1px solid #bbb; background:#eee; }
+.zd-statusbar span { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.zd-statusbar button { flex:0 0 auto; }
+
+.freedom { overflow: hidden; }
+.freedom-word { display: none; }
+.freedom-copy {
+  width: min(100%,1050px);
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+.freedom .principles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: auto;
+  min-height: 0;
+  margin: 30px 0 0;
+  padding: 0;
+  background: transparent;
+  color: #000;
+}
+.freedom .principles span { background: transparent; padding: 10px 12px; }
+.project-links { max-width: 880px; margin: 34px auto 0; }
+.project-links a { min-width: 0; }
+.cat-signoff { z-index: 1; }
+
+@media (max-width: 900px) {
+  .journey-carousel { margin-top: 44px; }
+  .desktop-layout { grid-template-columns: 1fr; max-width: 760px; }
+  .mascot-panel img { width: min(56vw,230px); }
+  .freedom-copy { width: 100%; }
+}
+@media (max-width: 680px) {
+  .journey-controls { grid-template-columns: minmax(68px,1fr) auto minmax(68px,1fr); gap: 6px; }
+  .desktop-layout { gap: 28px; }
+  .desktop .ziuf-desktop { aspect-ratio: 4 / 3; }
+  .freedom .principles { gap: 7px; }
+  .freedom .principles span { padding: 8px 9px; font-size: 9px; }
+  .project-links { grid-template-columns: 1fr; }
+}
