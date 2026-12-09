@@ -39,9 +39,9 @@ function loadNotes(){
    const previous=localStorage.getItem(oldKey);
    if(previous!==null){editor.textContent=previous;return}
  }catch{noteStatus.textContent='Browser storage unavailable';}
- const heading=document.createElement('h3');heading.textContent='Welcome to TRIBEZORX Notes 🐾';
+ const heading=document.createElement('h3');heading.textContent='Welcome to Zorxfy Notes 🐾';
  const para=document.createElement('p');para.textContent='A tiny WYSIWYG editor. Select some text and press B, I, U, or List to see it change immediately.';
- const para2=document.createElement('p');para2.textContent='Open Start, move this window, or save a note locally. This is a website demo—not a released TRIBEZORX application.';
+ const para2=document.createElement('p');para2.textContent='Open Start, move this window, or save a note locally. This is a website demo—not a released Zorxfy application.';
  editor.append(heading,para,para2);
 }
 loadNotes();
