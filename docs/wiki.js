@@ -1,5 +1,18 @@
 "use strict";
 (() => {
+  document.documentElement.classList.add("js");
+  const menu = document.getElementById("nav-toggle");
+  const menuNav = document.getElementById("nav");
+  menu.addEventListener("click",() => {
+    const expanded = menuNav.classList.toggle("open");
+    menu.setAttribute("aria-expanded",String(expanded));
+  });
+  menuNav.addEventListener("click",event => {
+    if(event.target.closest("a")) {
+      menuNav.classList.remove("open");
+      menu.setAttribute("aria-expanded","false");
+    }
+  });
   const pages = [...document.querySelectorAll(".page")];
   const nav = [...document.querySelectorAll("#nav a")];
   const toc = document.getElementById("toc");
