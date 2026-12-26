@@ -70,19 +70,20 @@
   });
   windows.forEach(w=>w.addEventListener("pointerdown",()=>windows.forEach(x=>x.classList.toggle("active",x===w))));
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){hideMenu();start.focus();}});
-  document.getElementById("reset-desktop").addEventListener("click",()=>{windows.forEach(w=>{w.hidden=w.dataset.window==="history";w.style.transform="";});active("terminal",false);hideMenu();term.replaceChildren();write("zorxfy@memory:~$ welcome","prompt");write("One idea. Many small steps.");write("Type help to explore our story.");});
+  document.getElementById("reset-desktop").addEventListener("click",()=>{windows.forEach(w=>{w.hidden=w.dataset.window==="history";w.style.transform="";});active("terminal",false);hideMenu();term.replaceChildren();write("zorxfy@memory:~$ welcome","prompt");write("One idea. Many small steps. A wish to help.");write("Type help to explore our story.");});
   const replies={
-    help:"Available commands: history, tulip, desktop, bridge, connect, gaming, tor, sentinel, privacy, notes, journal, wiki, clear, about",
-    about:"This is a simulated terminal in a website. No command executes on your computer. ZORXFY is an independent Linux OS project.",
-    history:"The journey: a controlled Linux foundation; a graphical session; the Niri + Noctalia desktop design; Bridge and Connect; a privacy-first direction. Work continues.",
+    help:"Available commands: vision, history, tulip, desktop, bridge, connect, gaming, tor, sentinel, privacy, notes, journal, wiki, clear, about",
+    about:"This is a simulated terminal. No command executes on your computer. ZORXFY is an independent Linux project, made to help rather than compete.",
+    vision:"Not to outdo other systems, but to learn, improve and make everyday work a little lighter. We hope to build a system you spend less time looking after, and one that instead helps look after you.",
+    history:"Our small steps: a source-controlled Linux foundation, a graphical session, the Niri + Noctalia desktop design, Bridge and Connect, and a privacy-first direction. We keep learning.",
     tulip:"Tulip remains the current Linux-based kernel foundation. ZORXR is a separate native Rust kernel research project.",
     desktop:"The first graphical session was a small milestone. Silent Desktop now aims for Niri + Noctalia, Time Island, a floating dock and a quiet workspace.",
-    bridge:"Five target ecosystems: Linux, Windows, Android, macOS and native ZORXFY. Integrate, not replace; compatibility requires validation.",
+    bridge:"We hope to help people keep using familiar applications across Linux, Windows, Android, macOS and native ZORXFY. Compatibility requires validation.",
     connect:"The goal: help people connect hardware through native or driverless support and safe, recoverable device configuration.",
     gaming:"Gaming Mode is a planned focused gaming profile. The goal is fewer optional background distractions while retaining security boundaries. Performance and compatibility need testing.",
     tor:"Tor Route aims to give users control of supported TCP and DNS routing through Tor, with leak prevention and explicit recovery. It is not an anonymity guarantee.",
     sentinel:"Sentinel is the native Rust security-service design: process identity, supervision, privilege boundaries and policy enforcement. Runtime integration and enforcement require validation.",
-    privacy:"Zero Telemetry, Rage Mode, Tor Route and Sentinel are design goals. Real enforcement must be verified.",
+    privacy:"We hope to respect your privacy and help keep your system safe through Zero Telemetry, Rage Mode, Tor Route and Sentinel. Real enforcement must be verified.",
     notes:"Opening Notes.",journal:"Opening Project journal.",wiki:"Open the Wiki using the Start menu or navigation."
   };
   function write(text,cls=""){const p=document.createElement("p");p.textContent=text;if(cls)p.className=cls;term.append(p);while(term.children.length>80)term.firstElementChild.remove();term.scrollTop=term.scrollHeight;}
