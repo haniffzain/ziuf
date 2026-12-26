@@ -1,11 +1,9 @@
-# ZORXFY Wiki
+# ZORXFY OS website
 
-A fresh, minimal public documentation foundation for the ZORXFY operating system project.
+The public introduction and the 20-article project wiki are separate static pages. GitHub Pages serves `docs/`; `dist/` mirrors the same files for the configured static hosting project.
 
-The static wiki is available in `docs/` for GitHub Pages and mirrored in `dist/` for the configured static hosting project. Each contains the same HTML, CSS and JavaScript; no build system or third-party runtime dependencies are required.
+- `index.html`: project homepage
+- `site.css`, `site.js`: homepage styling and legacy wiki deep-link routing
+- `wiki/index.html`, `wiki/wiki.css`, `wiki/wiki.js`: project documentation
 
-## Edit
-
-Update the articles in `docs/index.html`, the stylesheet in `docs/wiki.css`, and the search and navigation behavior in `docs/wiki.js`. Mirror the changed files to `dist/` before committing.
-
-Technical claims should be supported by evidence. Design goals are not release or certification claims.
+No build system or external runtime dependencies are required. Keep `docs/` and `dist/` synchronized. Design objectives must not be represented as certified runtime features.
