@@ -6,8 +6,8 @@
 <meta name="description" content="ZORXFY OS — an independent Linux operating system project designed around simplicity, privacy and user control.">
 <meta name="theme-color" content="#e9e7dc">
 <title>ZORXFY OS — Computing, on your terms.</title>
-<link rel="stylesheet" href="site.css?v=4">
-<script src="site.js?v=3" defer></script>
+<link rel="stylesheet" href="site.css?v=5">
+<script src="site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +70,16 @@
   </div>
   <p class="section-note">Project architecture and design objectives. Availability and compatibility require validation.</p>
 </section>
-<section class="privacy-band" id="privacy-design"><div class="wrap privacy-inner"><div><div class="section-label">Privacy by design</div><h2>Your data.<br><em>Your decision.</em></h2><p>Privacy is a design objective, not a promise made without evidence. ZORXFY aims to minimize unnecessary data collection while keeping system behavior understandable.</p><a class="button inverse" href="./wiki/#privacy">Our privacy direction <span aria-hidden="true">↗</span></a></div><div class="privacy-list"><a href="./wiki/#privacy"><span>Zero Telemetry</span><small>Minimize unnecessary collection by default.</small><b aria-hidden="true">↗</b></a><a href="./wiki/#rage"><span>Rage Mode</span><small>A planned restricted system mode.</small><b aria-hidden="true">↗</b></a><a href="./wiki/#tor"><span>Tor Route</span><small>User-controlled routing research.</small><b aria-hidden="true">↗</b></a><a href="./wiki/#mode-manager"><span>Mode Manager</span><small>Coordinated system policies and recovery.</small><b aria-hidden="true">↗</b></a></div></div></section>
+<section class="system-features wrap" aria-labelledby="system-features-title">
+  <div class="section-top"><div><div class="section-label">Performance &amp; protection</div><h2 id="system-features-title">Play. Route.<br>Protect.</h2></div><p>Three complementary design goals for a system that respects your choices.</p></div>
+  <div class="feature-grid system-feature-grid">
+    <a class="feature" href="./wiki/#gaming"><div class="feature-icon icon-game" aria-hidden="true"><i></i><b></b><span></span></div><span class="category">Gaming</span><h3>Gaming Mode</h3><p>A planned focused gaming experience: prioritize the game workload and reduce optional background distractions without weakening system security.</p><span class="feature-link">Explore Gaming Mode <span>↗</span></span></a>
+    <a class="feature" href="./wiki/#tor"><div class="feature-icon icon-tor" aria-hidden="true"><i></i><i></i><i></i><b></b></div><span class="category">Network privacy</span><h3>Tor Route</h3><p>User-controlled routing of supported traffic through Tor, with visible routing status, leak-prevention policy and controlled recovery.</p><span class="feature-link">Explore Tor Route <span>↗</span></span></a>
+    <a class="feature feature-dark" href="./wiki/#sentinel"><div class="feature-icon icon-sentinel" aria-hidden="true"><i></i><b></b></div><span class="category">System security</span><h3>Sentinel</h3><p>A native Rust security-service design for process identity, service supervision, privilege boundaries, policy enforcement and fail-closed recovery.</p><span class="feature-link">Explore Sentinel <span>↗</span></span></a>
+  </div>
+  <p class="section-note">Development objectives. Runtime performance, policy enforcement and integration require validation.</p>
+</section>
+<section class="privacy-band" id="privacy-design"><div class="wrap privacy-inner"><div><div class="section-label">Privacy by design</div><h2>Your data.<br><em>Your decision.</em></h2><p>Privacy is a design objective, not a promise made without evidence. ZORXFY aims to minimize unnecessary data collection while keeping system behavior understandable.</p><a class="button inverse" href="./wiki/#privacy">Our privacy direction <span aria-hidden="true">↗</span></a></div><div class="privacy-list"><a href="./wiki/#privacy"><span>Zero Telemetry</span><small>Minimize unnecessary collection by default.</small><b aria-hidden="true">↗</b></a><a href="./wiki/#rage"><span>Rage Mode</span><small>A planned restricted system mode.</small><b aria-hidden="true">↗</b></a><a href="./wiki/#tor"><span>Tor Route</span><small>Opt-in routing of supported traffic through Tor.</small><b aria-hidden="true">↗</b></a><a href="./wiki/#sentinel"><span>Sentinel</span><small>Native security service and policy enforcement design.</small><b aria-hidden="true">↗</b></a><a href="./wiki/#mode-manager"><span>Mode Manager</span><small>Coordinated system policies and recovery.</small><b aria-hidden="true">↗</b></a></div></div></section>
 <section class="closing wrap"><div><div class="section-label">Documentation</div><h2>Get to know ZORXFY.</h2><p>Read the project's architecture, design principles and integration plans in the ZORXFY Wiki.</p></div><a class="button primary" href="./wiki/">Open ZORXFY Wiki <span aria-hidden="true">↗</span></a></section>
 </main>
 <footer class="wrap footer"><a class="wordmark" href="./"><span class="logo" aria-hidden="true">Z</span>ZORXFY<span class="os">OS</span></a><p>Independent operating system project.</p><div><a href="./wiki/">Wiki</a><a href="https://github.com/haniffzain/ziuf">GitHub ↗</a></div></footer>
