@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ZORXFY OS — an independent Linux operating system project designed around simplicity, privacy and user control.">
-<meta name="theme-color" content="#f5f4ef">
+<meta name="theme-color" content="#e9e7dc">
 <title>ZORXFY OS — Computing, on your terms.</title>
-<link rel="stylesheet" href="site.css?v=1">
-<script src="site.js?v=1" defer></script>
+<link rel="stylesheet" href="site.css?v=3">
+<script src="site.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header wrap">
   <a class="wordmark" href="./" aria-label="ZORXFY OS home"><span class="logo" aria-hidden="true">Z</span>ZORXFY<span class="os">OS</span></a>
-  <nav aria-label="Main navigation"><a href="#vision">Vision</a><a href="#ecosystem">Ecosystem</a><a href="#privacy-design">Privacy</a><a href="./wiki/">Wiki</a></nav>
+  <nav aria-label="Main navigation"><a href="#vision">Vision</a><a href="#memories">Memories</a><a href="#ecosystem">Ecosystem</a><a href="#privacy-design">Privacy</a><a href="./wiki/">Wiki</a></nav>
   <a class="head-link" href="./wiki/" aria-label="Read the ZORXFY Wiki">Documentation <span aria-hidden="true">↗</span></a>
 </header>
 <main id="main">
@@ -25,11 +25,36 @@
     <div class="actions"><a class="button primary" href="./wiki/">Explore the wiki <span aria-hidden="true">↗</span></a><a class="button text" href="#ecosystem">Discover ZORXFY <span aria-hidden="true">↓</span></a></div>
     <p class="release-note">Currently in development. No public release announced.</p>
   </div>
-  <div class="hero-art" aria-label="Abstract ZORXFY system identity illustration" role="img">
-    <div class="art-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
-    <div class="sculpture"><div class="platform platform-low"></div><div class="platform platform-mid"></div><div class="platform platform-top"></div><div class="tile"><div class="tile-edge"></div><span>Z</span></div></div>
-    
+  <div class="hero-art" role="img" aria-label="Animated pixel art of a floating ZORXFY island beneath a starry sky"><canvas id="pixel-world" width="320" height="220" aria-hidden="true"></canvas><div class="world-caption"><span>✦</span> A little world, built with care.</div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button></div>
+</section>
+<section class="memory-section wrap" id="memories" aria-label="Interactive project memory desktop">
+<div class="memory-heading"><div><div class="section-label">Inside ZORXFY</div><h2>Every line has a story.</h2></div><p>Explore a little simulated desktop. Open the terminal, read the notes, or browse the Start menu to discover the journey behind ZORXFY.</p></div>
+<div class="memory-desktop" id="memory-desktop">
+  <div class="desktop-scene" aria-hidden="true"><div class="scene-stars"></div><div class="scene-moon"></div><div class="scene-hills"></div><div class="scene-cloud c1"></div><div class="scene-cloud c2"></div><span class="desktop-caption">ZORXFY / MEMORY DESKTOP</span></div>
+  <div class="desktop-apps" aria-label="Desktop shortcuts">
+    <button data-open="terminal" type="button"><span class="pixel-app-icon terminal-icon" aria-hidden="true">›_</span>Terminal</button>
+    <button data-open="notes" type="button"><span class="pixel-app-icon notes-icon" aria-hidden="true">≡</span>Notes</button>
+    <button data-open="history" type="button"><span class="pixel-app-icon history-icon" aria-hidden="true">▦</span>Journal</button>
   </div>
+  <div class="window-layer">
+    <section class="desktop-window terminal-window" data-window="terminal" aria-label="Terminal window" tabindex="-1">
+      <div class="window-title"><span>▣ Terminal</span><div><button type="button" data-min="terminal" aria-label="Minimize terminal">−</button><button type="button" data-close="terminal" aria-label="Close terminal">×</button></div></div>
+      <div class="terminal-content"><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"><p><span class="prompt">zorxfy@memory:~$</span> welcome</p><p>One idea. Many small steps.</p><p>Type <b>help</b> to explore our story.</p></div><form id="terminal-form" class="terminal-form"><label for="terminal-input">zorxfy:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Simulated terminal command" placeholder="help"></form></div>
+    </section>
+    <section class="desktop-window notes-window" data-window="notes" aria-label="Notes window" tabindex="-1">
+      <div class="window-title"><span>▤ Notes.txt</span><div><button type="button" data-min="notes" aria-label="Minimize notes">−</button><button type="button" data-close="notes" aria-label="Close notes">×</button></div></div>
+      <div class="note-content"><p class="note-date">A note from the journey</p><h3>Small steps still count.</h3><p>From building a Linux foundation to seeing a graphical session appear, each verified step helped shape what ZORXFY could become.</p><p>Not every attempt succeeded. Sometimes the next step was simply to rebuild, check again, and keep going.</p><div class="note-footer">Keep building. Keep learning. <span>♥</span></div></div>
+    </section>
+    <section class="desktop-window history-window" data-window="history" aria-label="Project journal window" tabindex="-1" hidden>
+      <div class="window-title"><span>▦ Project journal</span><div><button type="button" data-min="history" aria-label="Minimize journal">−</button><button type="button" data-close="history" aria-label="Close journal">×</button></div></div>
+      <div class="journal-content"><h3>Little memories</h3><p><b>The foundation</b> — We chose a controlled source-based Linux system, rather than simply rebranding another distribution.</p><p><b>The first graphical moment</b> — A Weston session appeared during the graphical foundation work. It was one step forward, not the final desktop.</p><p><b>A quieter desktop</b> — The design settled around Niri, Noctalia, Time Island and a floating dock.</p><p><b>More than one ecosystem</b> — Bridge grew into a five-ecosystem design; Connect focused on hardware. The journey continues.</p></div>
+    </section>
+  </div>
+  <div class="start-menu" id="start-menu" hidden aria-label="Start menu"><div class="start-title"><span class="start-emblem">Z</span><div>ZORXFY OS<small>Memory desktop</small></div></div>
+    <button type="button" data-open="terminal">›_ &nbsp; Terminal</button><button type="button" data-open="notes">≡ &nbsp; Notes</button><button type="button" data-open="history">▦ &nbsp; Project journal</button><a href="./wiki/">↗ &nbsp; Open wiki</a><button type="button" id="reset-desktop">↻ &nbsp; Reset desktop</button></div>
+  <div class="taskbar"><button class="start-button" id="start-button" aria-expanded="false" aria-controls="start-menu" type="button"><span>Z</span> Start</button><div class="task-buttons"><button data-open="terminal" type="button">›_ Terminal</button><button data-open="notes" type="button">≡ Notes</button><button data-open="history" type="button">▦ Journal</button></div><span class="task-clock" id="task-clock">--:--</span></div>
+</div>
+<p class="desktop-disclaimer">Interactive web simulation · Not an actual ZORXFY desktop or system terminal.</p>
 </section>
 <section class="vision wrap" id="vision">
   <div class="section-label">Our vision</div>
